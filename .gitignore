@@ -1,0 +1,28 @@
+# Fichiers générés par la compilation
+/build/
+app/build/
+
+# Caches Gradle
+.gradle/
+local.properties
+
+# Fichiers Android Studio (inutiles si votre ami utilise Android Studio, il les générera lui-même)
+*.iml
+.idea/
+*.idea/
+captures/
+
+# Clés de signature (NE JAMAIS push les keystores !)
+*.jks
+*.keystore
+
+# Fichiers OS
+.DS_Store
+Thumbs.db
+
+# Rapports générés par l'app (stockés sur le téléphone, pas dans le projet)
+*.md.bak
+
+
+
+
