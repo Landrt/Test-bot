@@ -1,121 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/tvHeaderTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="BlogTest QA"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvSessionInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Session: 1 | Temps: 00:00"
+        app:layout_constraintTop_toBottomOf="@id/tvHeaderTitle"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvScore"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Score: - (-)"
+        app:layout_constraintTop_toBottomOf="@id/tvSessionInfo"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvArticles"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintTop_toBottomOf="@id/tvScore"
+        app:layout_constraintBottom_toTopOf="@id/llSimulation"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <LinearLayout
+        android:id="@+id/llSimulation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:gravity="center_horizontal">
+        android:background="#EEEEEE"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
-            android:id="@+id/tvScore"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="100%"
-            android:textSize="64sp"
+            android:text="Zone de Test Manuel"
             android:textStyle="bold"
-            android:textColor="#4CAF50"
-            android:layout_marginTop="16dp"/>
+            android:gravity="center"
+            android:layout_marginBottom="8dp"/>
 
-        <TextView
-            android:id="@+id/tvStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Service inactif"
-            android:textSize="18sp"
-            android:layout_marginTop="8dp"/>
-
-        <TextView
-            android:id="@+id/tvSession"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Session #1"
-            android:textSize="16sp"
-            android:textStyle="italic"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="24dp"/>
-
-        <Button
-            android:id="@+id/btnStartService"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Démarrer le service d\'accessibilité"
-            android:backgroundTint="#4CAF50" />
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnStopService"
+            <Button
+                android:id="@+id/btnSimulateRepetitive"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Séquence Répétitive" />
+
+            <Button
+                android:id="@+id/btnSimulateVaried"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Séquence Variée" />
+        </LinearLayout>
+        
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Arrêter le service"
-            android:backgroundTint="#F44336"
-            android:layout_marginTop="8dp"/>
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnReset"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Réinitialiser les statistiques"
-            android:backgroundTint="#9E9E9E"
-            android:layout_marginTop="8dp"/>
+            <Button
+                android:id="@+id/btnReset"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Réinitialiser" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Détails de la Session"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="16dp"/>
-
-        <TextView
-            android:id="@+id/tvDetails"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Interactions: 0\nPrécision: 0 px\nDurée appui (dev): 0 ms\nFrappes (dev): 0 ms\nCourbure: 0 px"
-            android:textSize="14sp"
-            android:lineSpacingExtra="4dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="🧪 Simulation de comportements"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_marginTop="32dp"
-            android:layout_marginBottom="16dp"/>
-
-        <Button
-            android:id="@+id/btnSimulateClick"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Simuler un clic parfait"
-            android:layout_marginTop="4dp"/>
-
-        <Button
-            android:id="@+id/btnSimulateSwipe"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Simuler un swipe droit"
-            android:layout_marginTop="4dp"/>
-
-        <Button
-            android:id="@+id/btnSimulateType"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Simuler une frappe régulière"
-            android:layout_marginTop="4dp"/>
-
-        <Button
-            android:id="@+id/btnExportReport"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="📄 Exporter le rapport MD"
-            android:backgroundTint="#2196F3"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="32dp"/>
-
+            <Button
+                android:id="@+id/btnExport"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="12sp"
+                android:text="Exporter Rapport" />
+        </LinearLayout>
     </LinearLayout>
-</ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

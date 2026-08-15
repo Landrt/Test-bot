@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">Veracity Analyzer</string>
-    <string name="accessibility_service_description">Ce service analyse les interactions pour distinguer un humain d\'un robot.</string>
-</resources>

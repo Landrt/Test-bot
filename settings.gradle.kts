@@ -12,6 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-
-rootProject.name = "Veracity Analyzer"
+rootProject.name = "BlogTest QA"
 include(":app")
