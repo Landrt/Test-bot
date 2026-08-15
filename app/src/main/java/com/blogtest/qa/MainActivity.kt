@@ -56,7 +56,7 @@ class MainActivity : AppCompatActivity() {
 
         viewModel.reportReady.observe(this) { file ->
             file?.let {
-                val uri = FileProvider.getUriForFile(this, "${applicationId}.fileprovider", it)
+                val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", it)
                 val intent = Intent(Intent.ACTION_SEND).apply {
                     type = "text/markdown"
                     putExtra(Intent.EXTRA_STREAM, uri)
